@@ -1,0 +1,49 @@
+{% extends 'base.html' %}{% block content %}
+<section class="card surprise-page">
+  <p class="eyebrow">One last little surprise</p>
+  <h1>Our Beautiful Memories 📸</h1>
+  <p class="lead">हर तस्वीर में एक कहानी, हर याद में ढेर सारा प्यार।</p>
+  <div class="memory-tabs" role="tablist" aria-label="Photo memories">
+    {% for i in range(1,4) %}
+      <button type="button" class="memory-tab {% if i == 1 %}active{% endif %}" data-photo="{{ i }}" role="tab" aria-selected="{{ 'true' if i == 1 else 'false' }}">Photo {{ i }}</button>
+    {% endfor %}
+  </div>
+  <div class="memory-viewer">
+    {% for i in range(1,4) %}
+      <figure class="memory-slide {% if i == 1 %}active{% endif %}" data-slide="{{ i }}">
+        <img src="{{ url_for('static', filename='memories/photo' ~ i ~ '.jpg') }}" alt="हमारी याद {{ i }}">
+        <figcaption>{% if i==1 %}बर्फ़ में एक खूबसूरत याद ❄️❤️{% elif i==2 %}साथ बिताए अनमोल पल 💕{% else %}एक और यादगार शाम ✨{% endif %}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+  <div class="memory-controls">
+    <button type="button" class="memory-arrow" id="prevPhoto">← पिछली फोटो</button>
+    <span id="photoCounter">1 / 3</span>
+    <button type="button" class="memory-arrow" id="nextPhoto">अगली फोटो →</button>
+  </div>
+  <div class="celebration">🎈 ✨ 💗 ✨ 🎈</div>
+  <h2>Happy Anniversary Mummy Papa! 🥰</h2>
+  <p>आप दोनों का साथ यूँ ही हमेशा बना रहे।</p>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const tabs = [...document.querySelectorAll('.memory-tab')];
+  const slides = [...document.querySelectorAll('.memory-slide')];
+  const counter = document.getElementById('photoCounter');
+  let current = 1;
+  function showPhoto(n) {
+    current = ((n - 1 + slides.length) % slides.length) + 1;
+    tabs.forEach((tab, i) => {
+      const active = i + 1 === current;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    slides.forEach((slide, i) => slide.classList.toggle('active', i + 1 === current));
+    counter.textContent = current + ' / ' + slides.length;
+  }
+  tabs.forEach(tab => tab.addEventListener('click', () => showPhoto(Number(tab.dataset.photo))));
+  document.getElementById('prevPhoto').addEventListener('click', () => showPhoto(current - 1));
+  document.getElementById('nextPhoto').addEventListener('click', () => showPhoto(current + 1));
+});
+</script>
+{% endblock %}

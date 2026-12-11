@@ -1,0 +1,4 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>मम्मी-पापा के नाम ❤️</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<div class="balloons" aria-hidden="true"><span>🎈</span><span>🎈</span><span>🎈</span></div><div class="sparkles" aria-hidden="true">✦　✧　✦　✧　✦</div>
+<header class="site-header"><a class="brand" href="{{ url_for('home') }}">♡ Mummy Papa &amp; Me</a><nav><a href="{{ url_for('quest') }}">Quest</a><a href="{{ url_for('little_things') }}">Little Things</a><a href="{{ url_for('my_letter') }}">My Letter</a><a href="{{ url_for('surprise') }}">Surprise</a></nav></header>
+<main class="page-wrap">{% block content %}{% endblock %}</main><footer>ढेर सारा प्यार, सिर्फ आप दोनों के लिए ❤️</footer></body></html>
